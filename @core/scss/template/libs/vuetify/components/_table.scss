@@ -1,0 +1,58 @@
+@use "sass:map";
+@use "@styles/variables/vuetify" as tokens;
+
+.v-data-table {
+  table {
+    tbody {
+      tr {
+        &.v-data-table-group-header-row {
+          td {
+            background: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 👉 Table
+.v-table {
+  > .v-table__wrapper > table {
+    > thead > tr > th,
+    > tbody > tr > th,
+    > tbody > tr > td {
+      padding-block: 12px;
+      padding-inline: 20px;
+      vertical-align: middle;
+    }
+
+    > tbody > tr > td {
+      line-height: map.get(tokens.$typography, "body-1", "line-height");
+
+      // Prevent double vertical padding when legacy/identity cells already wrap content with .py-2 (8px)
+      &:has(> .py-2) {
+        padding-block: 4px;
+      }
+    }
+  }
+
+  .v-table__wrapper {
+    border-radius: 0;
+
+    table {
+      thead {
+        tr {
+          th {
+            background: rgb(var(--v-table-header-color)) !important;
+            border-block-end: none !important;
+            color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity)) !important;
+            font-size: 0.8125rem;
+            letter-spacing: 0.2px;
+            line-height: 24px;
+            text-transform: uppercase;
+          }
+        }
+      }
+    }
+  }
+}
