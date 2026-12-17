@@ -122,6 +122,6 @@
     "vite-plugin-vuetify": "2.0.3",
     "vite-svg-loader": "5.1.0",
     "vue": "^3.5.13",
-    "vue-shepherd": "3.0.0"
+    "vue-shepherd": "7.0.0"
   }
 }
